@@ -1,0 +1,18 @@
+{
+  "name": "freeride-viewer",
+  "version": "1.0.0",
+  "description": "3D Mountain Terrain Viewer for Freeride Skiing",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["freeride", "skiing", "3d", "terrain", "cesium"],
+  "license": "MIT",
+  "dependencies": {
+    "cesium": "^1.139.1",
+    "vite": "^7.3.1",
+    "vite-plugin-cesium": "^1.2.23"
+  }
+}

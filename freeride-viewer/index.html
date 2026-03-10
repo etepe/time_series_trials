@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freeride Terrain Viewer</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <header id="top-bar">
+      <div class="top-bar-left">
+        <span class="logo">&#9968; Freeride Terrain Viewer</span>
+      </div>
+      <div class="top-bar-center">
+        <input type="text" id="search-input" placeholder="Search location..." autocomplete="off" />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+      <div class="top-bar-right">
+        <select id="imagery-select">
+          <option value="satellite">Satellite</option>
+          <option value="osm">OpenStreetMap</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Cesium Container -->
+    <div id="cesium-container"></div>
+
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <button class="tool-btn active" data-tool="navigate" title="Navigate">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+        <span>Navigate</span>
+      </button>
+      <button class="tool-btn" data-tool="waypoint" title="Place Waypoint">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>Waypoint</span>
+      </button>
+      <button class="tool-btn" data-tool="route" title="Draw Route">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9.78 11.16l-1.42 1.42a7.462 7.462 0 01-1.872-2.927l1.89-.474a5.48 5.48 0 001.402 1.981zm7.74-7.74L15.58 1.5 13.12 3.96l1.935 1.935L7.5 13.5 9 15l7.605-7.555L18.54 9.38 21 6.92l-1.94-1.94z"/></svg>
+        <span>Route</span>
+      </button>
+      <button class="tool-btn" data-tool="slope" title="Slope Analysis">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg>
+        <span>Slope</span>
+      </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="hidden">
+      <div class="sidebar-header">
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab active" data-tab="waypoints">Waypoints</button>
+          <button class="sidebar-tab" data-tab="routes">Routes</button>
+        </div>
+        <button id="sidebar-close" class="icon-btn">&times;</button>
+      </div>
+      <div class="sidebar-content">
+        <div id="waypoints-panel" class="tab-panel active">
+          <div id="waypoints-list" class="panel-list"></div>
+        </div>
+        <div id="routes-panel" class="tab-panel">
+          <div id="routes-list" class="panel-list"></div>
+          <div id="elevation-profile" class="hidden">
+            <canvas id="elevation-chart" width="280" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Slope Legend -->
+    <div id="slope-legend" class="hidden">
+      <div class="legend-title">Slope Angle</div>
+      <div class="legend-items">
+        <div class="legend-item"><span class="legend-color" style="background: rgba(0,180,0,0.7)"></span>&lt; 30&deg; Safe</div>
+        <div class="legend-item"><span class="legend-color" style="background: rgba(255,255,0,0.7)"></span>30-35&deg; Caution</div>
+        <div class="legend-item"><span class="legend-color" style="background: rgba(255,60,0,0.7)"></span>35-40&deg; Danger</div>
+        <div class="legend-item"><span class="legend-color" style="background: rgba(160,0,0,0.7)"></span>&gt; 40&deg; Extreme</div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
