@@ -1,0 +1,36 @@
+{
+  "name": "freeride-viewer",
+  "version": "1.0.0",
+  "description": "3D Mountain Terrain Viewer for Freeride Skiing",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cap:sync": "vite build && cap sync",
+    "cap:android": "vite build && cap sync android && cap open android",
+    "cap:ios": "vite build && cap sync ios && cap open ios",
+    "deploy:gcp": "npm run build && gsutil -m rsync -r -d dist/ gs://${GCS_BUCKET:-freeride-viewer}"
+  },
+  "keywords": [
+    "freeride",
+    "skiing",
+    "3d",
+    "terrain",
+    "cesium"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.2.0",
+    "@capacitor/cli": "^8.2.0",
+    "@capacitor/core": "^8.2.0",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/ios": "^8.2.0",
+    "@capacitor/share": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.1",
+    "@capacitor/status-bar": "^8.0.1",
+    "cesium": "^1.139.1",
+    "vite": "^7.3.1",
+    "vite-plugin-cesium": "^1.2.23"
+  }
+}

@@ -1,0 +1,66 @@
+name: Deploy to Google Cloud Storage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'package.json'
+  workflow_dispatch: # Manuel tetikleme
+
+env:
+  BUCKET_NAME: ${{ vars.GCS_BUCKET_NAME || 'freeride-worldview' }}
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation icin
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          # Option 1: Workload Identity Federation (recommended, no keys)
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+          # Option 2: Service Account Key (uncomment below, comment above)
+          # credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Setup Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to GCS
+        run: |
+          gsutil -m rsync -r -d dist/ gs://${{ env.BUCKET_NAME }}
+
+          # Cache: HTML short, hashed assets long
+          gsutil setmeta -h "Cache-Control:public, max-age=300" \
+            gs://${{ env.BUCKET_NAME }}/index.html
+
+          gsutil -m setmeta -h "Cache-Control:public, max-age=31536000, immutable" \
+            "gs://${{ env.BUCKET_NAME }}/assets/**" 2>/dev/null || true
+
+      - name: Output URL
+        run: |
+          echo "### Deployed! :rocket:" >> $GITHUB_STEP_SUMMARY
+          echo "**URL:** https://storage.googleapis.com/${{ env.BUCKET_NAME }}/index.html" >> $GITHUB_STEP_SUMMARY
