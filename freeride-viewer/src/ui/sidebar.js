@@ -18,9 +18,10 @@ export function initSidebar() {
     });
   });
 
-  // Open sidebar when waypoint or route is added
+  // Open sidebar when waypoint, route, or activity is added
   eventBus.on('waypoint:added', () => openSidebar('waypoints'));
   eventBus.on('route:completed', () => openSidebar('routes'));
+  eventBus.on('activity:added', () => openSidebar('activities'));
 }
 
 export function openSidebar(tab = 'waypoints') {

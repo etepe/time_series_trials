@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0a0a1a" />
   <title>Freeride Terrain Viewer</title>
   <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
@@ -46,6 +49,12 @@
         <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg>
         <span>Slope</span>
       </button>
+      <div class="toolbar-divider"></div>
+      <button class="tool-btn" id="upload-btn" title="Upload Activity (GPX/TCX)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+        <span>Upload</span>
+      </button>
+      <input type="file" id="activity-file-input" accept=".gpx,.tcx" multiple hidden />
     </div>
 
     <!-- Sidebar -->
@@ -54,6 +63,7 @@
         <div class="sidebar-tabs">
           <button class="sidebar-tab active" data-tab="waypoints">Waypoints</button>
           <button class="sidebar-tab" data-tab="routes">Routes</button>
+          <button class="sidebar-tab" data-tab="activities">Activities</button>
         </div>
         <button id="sidebar-close" class="icon-btn">&times;</button>
       </div>
@@ -67,8 +77,20 @@
             <canvas id="elevation-chart" width="280" height="120"></canvas>
           </div>
         </div>
+        <div id="activities-panel" class="tab-panel">
+          <div id="activities-list" class="panel-list"></div>
+          <div id="activity-stats" class="hidden"></div>
+        </div>
       </div>
     </aside>
+
+    <!-- Drag & Drop Overlay -->
+    <div id="drop-overlay" class="hidden">
+      <div class="drop-overlay-content">
+        <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+        <p>Drop GPX/TCX file here</p>
+      </div>
+    </div>
 
     <!-- Slope Legend -->
     <div id="slope-legend" class="hidden">

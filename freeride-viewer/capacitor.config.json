@@ -1,0 +1,20 @@
+{
+  "appId": "com.freeride.viewer",
+  "appName": "Freeride Viewer",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#0a0a1a",
+      "showSpinner": true,
+      "spinnerColor": "#00AAFF"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0a0a1a"
+    }
+  }
+}

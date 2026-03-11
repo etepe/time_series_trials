@@ -42,4 +42,5 @@ export const STORAGE_KEYS = {
   ROUTES: 'freeride-routes',
   BOOKMARKS: 'freeride-bookmarks',
   SETTINGS: 'freeride-settings',
+  ACTIVITIES: 'freeride-activities',
 };

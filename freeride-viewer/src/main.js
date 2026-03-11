@@ -15,6 +15,9 @@ import { initSlopeAnalyzer } from './modules/slope-analyzer/slope-analyzer.js';
 import { initSearch } from './modules/navigation/fly-to.js';
 import { initBookmarks } from './modules/navigation/bookmarks.js';
 import { initLayerManager } from './modules/layers/layer-manager.js';
+import { initActivityManager, getActivities } from './modules/activities/activity-manager.js';
+import { initActivityPanel } from './modules/activities/activity-panel.js';
+import { renderAllActivities } from './modules/activities/activity-renderer.js';
 import { showToast } from './ui/toast.js';
 
 async function main() {
@@ -46,7 +49,17 @@ async function main() {
     // Phase 5: Slope Analysis
     initSlopeAnalyzer();
 
-    // Phase 6: Navigation & Extras
+    // Phase 6: Activities
+    initActivityManager();
+    initActivityPanel();
+
+    // Render any previously saved activities
+    const savedActivities = getActivities();
+    if (savedActivities.length > 0) {
+      renderAllActivities(savedActivities);
+    }
+
+    // Phase 7: Navigation & Extras
     initSearch();
     initBookmarks();
     initLayerManager();
