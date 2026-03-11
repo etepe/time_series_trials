@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "cap:sync": "vite build && cap sync",
     "cap:android": "vite build && cap sync android && cap open android",
-    "cap:ios": "vite build && cap sync ios && cap open ios"
+    "cap:ios": "vite build && cap sync ios && cap open ios",
+    "deploy:gcp": "npm run build && gsutil -m rsync -r -d dist/ gs://${GCS_BUCKET:-freeride-viewer}"
   },
   "keywords": [
     "freeride",
